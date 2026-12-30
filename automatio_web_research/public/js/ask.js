@@ -2,6 +2,9 @@
 (() => {
 	const DOCTYPES = ["Contact", "Customer", "Supplier", "Lead", "Opportunity", "Prospect"];
 
+	// "In Create" document types stand in a list of their own.
+	const may_ask = () => frappe.boot.user.in_create.includes("Automatio Task");
+
 	async function open_dialog(frm) {
 		const { message: about } = await frappe.call({
 			method: "automatio_web_research.api.preview",
@@ -76,7 +79,7 @@
 	for (const doctype of DOCTYPES) {
 		frappe.ui.form.on(doctype, {
 			refresh(frm) {
-				if (frm.is_new() || !frm.perm[0]?.write || !frappe.model.can_create("Automatio Task")) return;
+				if (frm.is_new() || !frm.perm[0]?.write || !may_ask()) return;
 				frm.add_custom_button(__("Ask Automatio"), () => open_dialog(frm));
 			},
 		});

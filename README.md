@@ -11,6 +11,10 @@ Works with Frappe Framework 15 and 16. Contacts need only the framework, the oth
 3. Tick the box if the names, website and place of the record may go along with the question.
 4. Go on with your work. The answer comes as a comment, and the bell tells you when it is there.
 
+![The question and what is sent with it](docs/ask.png)
+
+![The answer as a comment on the customer](docs/answer.png)
+
 **Automatio Task** lists your own questions with their answers and what each one used.
 
 ## Set it up

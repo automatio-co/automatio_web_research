@@ -4,6 +4,7 @@ import frappe
 import requests
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date, now_datetime
+from frappe.utils.user import UserPermissions
 
 from automatio_web_research import api, client, research
 
@@ -228,6 +229,10 @@ class TestWebResearch(FrappeTestCase):
 		self.assertRaisesRegex(
 			frappe.ValidationError, "key is missing", api.ask, "Contact", self.contact.name, "Who?", 0
 		)
+
+	def test_the_list_the_button_looks_at_names_the_task_for_desk_users(self):
+		may_create = UserPermissions(self.anna).load_user()["in_create"]
+		self.assertIn("Automatio Task", may_create)
 
 	def test_the_key_can_be_checked(self):
 		settings = frappe.get_single("Automatio Settings")

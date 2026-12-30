@@ -4,7 +4,7 @@
 set -euo pipefail
 docker run -d --name bench --network host "frappe/erpnext:$1" sleep infinity
 docker cp . bench:/home/frappe/frappe-bench/apps/automatio_web_research
-docker exec -u root bench chown -R frappe:frappe apps/automatio_web_research
+docker exec -u root bench chown -R frappe apps/automatio_web_research
 docker exec -i bench bash -euo pipefail <<'IN'
 cat > sites/common_site_config.json <<'JSON'
 {"db_host": "127.0.0.1", "redis_cache": "redis://127.0.0.1:6379/0", "redis_queue": "redis://127.0.0.1:6379/1", "redis_socketio": "redis://127.0.0.1:6379/1", "socketio_port": 9000}
