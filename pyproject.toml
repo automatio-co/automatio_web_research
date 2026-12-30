@@ -1,0 +1,36 @@
+[project]
+name = "automatio_web_research"
+authors = [
+    { name = "Automatio", email = "support@automatio.ai"}
+]
+description = "Ask a question about a customer, supplier, lead or contact, and an AI agent looks it up on the web"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "license.txt" }
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Repository = "https://github.com/automatio-co/automatio_web_research"
+"Bug Reports" = "https://github.com/automatio-co/automatio_web_research/issues"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = ["E101", "E501", "W191", "UP032"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true

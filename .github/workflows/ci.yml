@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: Tests in ERPNext ${{ matrix.erpnext }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        erpnext: [v15, v16]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 5s --health-retries 20
+      redis:
+        image: redis:alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v6
+      - name: ERPNext with this app
+        run: tools/bench.sh ${{ matrix.erpnext }}
+      - name: Unit tests
+        run: |
+          docker exec bench bench --site test.localhost run-tests --app automatio_web_research 2>&1 | tee tests.log
+          grep -qE "Ran 1[0-9] tests" tests.log
+      # The key is made up, so this costs nothing. It shows that the job in the background
+      # reaches the real API and hands on its words.
+      - name: The background job against the real API with a made-up key
+        run: |
+          docker exec bench bench --site test.localhost execute automatio_web_research.tests.smoke.refusal | tee smoke.log
+          grep -iE "RESULT Failed .*api key" smoke.log
+  linters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.14.10 semgrep
+      - run: ruff check . && ruff format --check .
+      - run: git clone --depth 1 https://github.com/frappe/semgrep-rules.git "$RUNNER_TEMP/rules"
+      - run: semgrep scan --error --config "$RUNNER_TEMP/rules/rules" --config r/python.lang.correctness automatio_web_research

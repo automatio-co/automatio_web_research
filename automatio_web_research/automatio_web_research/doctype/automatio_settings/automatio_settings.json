@@ -1,0 +1,37 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "api_key"
+ ],
+ "fields": [
+  {
+   "description": "Make one at <a href=\"https://automatio.ai/integrations?tab=api-keys\" target=\"_blank\" rel=\"noopener\">automatio.ai</a> with <b>Agent runs</b> ticked, limited to Web &amp; SEO and Browser, and with a spending budget. Everyone who may write on a contact, customer, supplier, lead, opportunity or prospect can ask questions with it.",
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "reqd": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-30 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Automatio Web Research",
+ "name": "Automatio Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
