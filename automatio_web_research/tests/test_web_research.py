@@ -109,7 +109,7 @@ class TestWebResearch(FrappeTestCase):
 		self.assertEqual((task.status, self.comments()), ("Working", []))
 		done = {
 			"status": "completed",
-			"result": "They sell <b>shoes</b><script>alert(1)</script>.\nhttps://shop.example.com/a?b=1&c=2.",
+			"result": "They sell <b>shoes</b><script>alert(1)</script>. {{ 6 * 7 }} {% raw %}\nhttps://shop.example.com/a?b=1&c=2.",
 			"creditsSpent": 12.5,
 		}
 		self.follow(task, (200, done))
@@ -118,6 +118,7 @@ class TestWebResearch(FrappeTestCase):
 		self.assertEqual(comment.comment_email, self.anna)
 		self.assertIn("&lt;b&gt;shoes&lt;/b&gt;", comment.content)
 		self.assertNotIn("<script", comment.content)
+		self.assertIn("{{ 6 * 7 }} {% raw %}", comment.content, "template tags stay words")
 		self.assertIn('href="https://shop.example.com/a?b=1&amp;c=2"', comment.content)
 		self.assertEqual(self.bells()[0].document_type, "Contact")
 		self.follow(task, (200, done))
